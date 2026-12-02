@@ -37,7 +37,8 @@ learn-yolo/
 ├── outputs/                     # Imagens renderizadas da inferência (ignorado no Git)
 └── docs/
     ├── jornada-e-arquitetura.md # Passo a passo detalhado das 7 etapas e conceitos
-    └── erros-e-correcoes.md     # Registro dos problemas reais encontrados e soluções
+    ├── erros-e-correcoes.md     # Registro dos problemas reais encontrados e soluções
+    └── rodando-no-linux-fedora.md # Guia para Linux / Fedora 45 (AMD Ryzen 5 5625U + Vega 7)
 ```
 
 ## Como Reproduzir
@@ -72,6 +73,8 @@ uv run --env-file .env python scripts/validate_and_export.py
 uv run --env-file .env python scripts/predict.py
 ```
 
+> **Usando Linux / Fedora (ex.: AMD Ryzen 5 5625U com Radeon Vega 7)?** Veja o guia dedicado em [Rodando no Linux / Fedora](docs/rodando-no-linux-fedora.md) para rodar em CPU com `device` automático, `workers=4`, inferência rápida via `best.onnx` e adaptação da exportação CoreML.
+
 ## Evolução dos Experimentos
 
 | Experimento | Configuração / Mudança | Box mAP50 | Box mAP50-95 | Mask mAP50 | Mask mAP50-95 | Observação |
@@ -84,3 +87,4 @@ uv run --env-file .env python scripts/predict.py
 
 - [Jornada, Arquitetura e Conceitos](docs/jornada-e-arquitetura.md) — resumo das 7 etapas, parâmetros para Apple Silicon, leitura de gráficos e manipulação de `results[0].masks`.
 - [Erros Encontrados e Correções](docs/erros-e-correcoes.md) — diagnóstico completo de cada erro real ocorrido durante o projeto (caminhos, MPS/AMP, NumPy/CoreML, EXIF e falsos positivos).
+- [Rodando no Linux (Fedora 45 + Ryzen 5 5625U)](docs/rodando-no-linux-fedora.md) — adaptações para CPU x86_64, ONNX Runtime, `workers=4` e restrição de CoreML no Linux.
