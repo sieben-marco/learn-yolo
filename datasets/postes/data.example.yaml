@@ -1,0 +1,7 @@
+# Copie este arquivo para data.yaml e ajuste o caminho absoluto da sua máquina
+path: /caminho/absoluto/para/learn-yolo/datasets/postes
+train: images/train
+val: images/val
+
+names:
+  0: poste
